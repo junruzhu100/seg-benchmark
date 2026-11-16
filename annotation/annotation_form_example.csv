@@ -1,0 +1,4 @@
+﻿instance_id,premise1,premise2,annotator_judgment,conclusion,rejected,reject_reason
+example-001,"index fossils are formed from species that existed for a relatively short time.","trilobite fossils are a kind of index fossil.",valid,"trilobite fossils are formed from species that existed for a relatively short time.",false,
+example-002,"a law is more tested than a theory.","a theory is more tested than a hypothesis.",NVE,,false,
+example-003,"crops do not cause nutrients in the soil to increase.","a decrease in soil fertility has a negative impact on environment.",NVE,,false,

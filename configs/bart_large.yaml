@@ -1,0 +1,19 @@
+# BART-large baseline (paper: "Experimental Parameters" / Appendix A.4)
+inherits: configs/shared.yaml
+
+model:
+  arch: bart-large            # pre-trained model, BART-large
+  pretrained_from: facebook/bart-large
+
+training:
+  max_epoch: 10               # pre-trained models are trained for 10 epochs
+  lr: 2.0e-5                  # learning rate 2e-5 for pre-trained models
+
+generation:
+  beam: 5                     # beam size 5 for all non-GPT2 models
+  lenpen: 1.0
+
+tasks:
+  classification: "P1 + P2 -> {valid entailment exists | NVE}"
+  generation:     "P1 + P2 -> entailment sentence (valid instances only)"
+  multitask:      "P1 + P2 -> entailment sentence or the short phrase 'no valid entailment'"

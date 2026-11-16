@@ -1,0 +1,22 @@
+# LSTM baseline, trained from scratch (paper: Appendix A.4)
+inherits: configs/shared.yaml
+
+model:
+  arch: lstm
+  encoder_layers: 2           # 2-layer encoder
+  decoder_layers: 2           # 2-layer decoder
+  hidden_size: 512            # hidden size 512
+  pretrained_from: null       # trained from scratch
+
+training:
+  max_epoch: 20               # the LSTM model is trained for 20 epochs
+  lr: 1.0e-3                  # learning rate 1e-3 for LSTM
+
+generation:
+  beam: 5                     # beam size 5 for all non-GPT2 models
+  lenpen: 1.0
+
+tasks:
+  classification: "P1 + P2 -> {valid entailment exists | NVE}"
+  generation:     "P1 + P2 -> entailment sentence (valid instances only)"
+  multitask:      "P1 + P2 -> entailment sentence or the short phrase 'no valid entailment'"

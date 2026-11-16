@@ -1,0 +1,15 @@
+# Core
+fairseq>=0.12.0
+torch>=1.13.0
+elasticsearch>=7.17.0
+nltk>=3.8.0
+scikit-learn>=1.2.0
+pyyaml>=6.0
+
+# Optional heavy dependencies used by the Stage 2 lexical-substitution
+# pipeline (Appendix A.3); the pipeline degrades gracefully without them:
+#   bert-wsd        # BERT-based word-sense disambiguation
+#   gingerit        # grammar correction (paper footnote: gingerit.readthedocs.io)
+
+# Evaluation
+#   bleurt          # https://github.com/google-research/bleurt (BLEURT-20)

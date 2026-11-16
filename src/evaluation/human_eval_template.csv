@@ -1,0 +1,7 @@
+﻿sample_id,instance_id,model,premise1,premise2,reference_conclusion,generated_output,human_valid,notes
+,,,,,,,,
+# Human evaluation template (paper: 100 random samples for generation human
+# evaluation; 50 manually reviewed samples per inference type for the
+# Appendix A.5 inference-type analysis).
+# human_valid: 1 if the generated output is a logically valid entailment of
+# both premises (not merely grammatically correct), 0 otherwise.

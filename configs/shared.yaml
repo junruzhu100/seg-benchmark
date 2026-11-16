@@ -1,0 +1,28 @@
+# Shared training configuration for all SEG baselines.
+# Values correspond to the "Experimental Parameters" section of the paper
+# (and to Appendix A.4, Experimental Details).
+
+framework: fairseq            # all models are implemented using the Fairseq framework
+hardware:
+  gpu: "Tesla V100 (single)"
+
+loss:
+  criterion: cross_entropy
+  label_smoothing: 0.1        # cross-entropy loss with label smoothing 0.1
+
+optimization:
+  optimizer: adafactor        # Adafactor optimizer
+  lr_scheduler: polynomial_decay  # polynomial learning-rate decay
+  clip_norm: 0.0
+
+batch:
+  # mini-batch size is 32 for every model
+  max_tokens: null
+  batch_size: 32
+
+data:
+  train: data/split/train.jsonl   # 10,487 instances
+  valid: data/split/valid.jsonl   #  1,498 instances
+  test:  data/split/test.jsonl    #  2,996 instances
+  # Transformed instances derived from the same original instance are kept
+  # in the same partition to avoid data leakage (see src/pipeline/split.py).

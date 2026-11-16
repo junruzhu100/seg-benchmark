@@ -1,0 +1,61 @@
+{
+  "description": "The 7 manually designed lexical-semantic transformations applied in Stage 2 (paper, Table 2).",
+  "transformations": [
+    {
+      "name": "Synonym",
+      "category": "Lexical Replacement",
+      "example": "decrease -> fall",
+      "function": "Require to focus on semantic associations instead of shallow word overlap.",
+      "delta_lexical": "small",
+      "delta_semantic": "small"
+    },
+    {
+      "name": "Antonym",
+      "category": "Lexical Replacement",
+      "example": "decrease -> increase",
+      "function": "Require to capture small perturbations, which may flip the entailments to NVE.",
+      "delta_lexical": "small",
+      "delta_semantic": "big"
+    },
+    {
+      "name": "Hypernym",
+      "category": "Lexical Replacement",
+      "example": "liquid -> object",
+      "function": "Require an extra monotonicity inference step to draw a new conclusion.",
+      "delta_lexical": "small",
+      "delta_semantic": "small"
+    },
+    {
+      "name": "Hyponym",
+      "category": "Lexical Replacement",
+      "example": "liquid -> raindrop",
+      "function": "Require an extra monotonicity inference step to draw a new conclusion.",
+      "delta_lexical": "small",
+      "delta_semantic": "small"
+    },
+    {
+      "name": "Negation",
+      "category": "Logical Structure",
+      "example": "will decrease -> will not decrease",
+      "function": "Require to capture small perturbations, which may flip the entailments to NVE.",
+      "delta_lexical": "small",
+      "delta_semantic": "big"
+    },
+    {
+      "name": "DoubleNegation",
+      "category": "Logical Structure",
+      "example": "will decrease -> will not increase",
+      "function": "Require to judge whether a double negative forms a positive.",
+      "delta_lexical": "small",
+      "delta_semantic": "big"
+    },
+    {
+      "name": "Paraphrase",
+      "category": "Logical Structure",
+      "example": "The temperature of the liquid -> The liquid's temperature",
+      "function": "Require to focus on semantic associations instead of sentence structure.",
+      "delta_lexical": "big",
+      "delta_semantic": "small"
+    }
+  ]
+}

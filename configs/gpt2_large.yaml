@@ -1,0 +1,19 @@
+# GPT2-large baseline (paper: "Experimental Parameters" / Appendix A.4)
+inherits: configs/shared.yaml
+
+model:
+  arch: gpt2-large            # pre-trained model, GPT2-large
+  pretrained_from: gpt2-large
+
+training:
+  max_epoch: 10               # pre-trained models are trained for 10 epochs
+  lr: 2.0e-5                  # learning rate 2e-5 for pre-trained models
+
+generation:
+  beam: 1                     # beam size 1 for GPT2-large (autoregressive paradigm)
+  lenpen: 1.0
+
+tasks:
+  classification: "P1 + P2 -> {valid entailment exists | NVE}"
+  generation:     "P1 + P2 -> entailment sentence (valid instances only)"
+  multitask:      "P1 + P2 -> entailment sentence or the short phrase 'no valid entailment'"

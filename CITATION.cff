@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or the SEG benchmark construction pipeline, please cite the paper."
+title: "Can Pre-Trained Models Really Generate Single-Step Textual Entailment?"
+authors:
+  - family-names: Zhu
+    given-names: Junru
+  - family-names: Hu
+    given-names: Chunlei
+  - family-names: Zhou
+    given-names: Runmin
+  - family-names: Li
+    given-names: Qingqing
+type: article
+keywords:
+  - Generating Textual Entailment
+  - Logical Reasoning
+  - Benchmark Dataset
+  - Pre-trained Models
+  - Large Language Models
+license: MIT
