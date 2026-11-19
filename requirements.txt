@@ -17,4 +17,6 @@ textflint>=0.0.3
 #   gingerit        # grammar correction (paper footnote: gingerit.readthedocs.io)
 
 # Evaluation
+openai>=1.0.0      # zero-shot LLM evaluation, OpenAI-compatible APIs (Section 3.6)
+rank_bm25>=0.2.2   # retrieval backend for subset reconstruction (reconstruct_subset.py)
 #   bleurt          # https://github.com/google-research/bleurt (BLEURT-20)

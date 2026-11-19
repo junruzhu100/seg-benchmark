@@ -76,6 +76,22 @@ python src/training/train.py --config configs/t5_large.yaml --task multitask
 python src/evaluation/run_eval.py --preds outputs/t5/pred.jsonl --split test
 ```
 
+## Zero-shot LLM evaluation (Section 3.6)
+
+```bash
+# 1. reconstruct a stratified 600-instance subset (75 per transformation +
+#    75 untransformed originals) for re-annotation
+python src/pipeline/reconstruct_subset.py --worldtree /path/to/worldtree/tables
+
+# 2. annotate following annotation/guidelines.md, then evaluate
+export OPENAI_API_KEY=sk-...
+python src/evaluation/run_zeroshot_llm.py --data data/subset600_annotated.jsonl \
+    --model gpt-4o --task classification
+python src/evaluation/run_zeroshot_llm.py --data data/subset600_annotated.jsonl \
+    --model qwen2.5-72b-instruct --task multitask \
+    --base-url https://dashscope.aliyuncs.com/compatible-mode/v1
+```
+
 ## Baselines
 
 | Model | Type | Decoding |
