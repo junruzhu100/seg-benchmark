@@ -26,11 +26,15 @@ annotation, feed the completed JSONL to src/evaluation/run_zeroshot_llm.py.
 Prerequisites:
   pip install rank_bm25 nltk
   python -m nltk.downloader wordnet stopwords
+
+Note: this reconstructs a *comparable* subset from the public WorldTree
+tablestore; it does not (and cannot) recover the original SEG test instances.
 """
 import argparse
 import csv
 import json
 import random
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -43,14 +47,25 @@ PER_GROUP = 75  # 75 x (7 transformations + origin) = 600 instances (Section 3.6
 
 
 def load_worldtree_rows(tables_dir):
-    """Load every WorldTree table row as a candidate sentence."""
+    """Load every WorldTree table row as a candidate sentence.
+
+    WorldTree V2.1 marks annotation-only columns with a ``[SKIP]`` prefix
+    (COMMENTS / DEP / UID). Those columns must not be concatenated into a
+    natural-language premise; they are still preserved in ``columns`` for
+    bookkeeping. Rows can also carry a trailing ``#<id> <uuid>`` comment,
+    which is stripped from the sentence.
+    """
     rows = []
     for table_file in sorted(Path(tables_dir).glob("*.tsv")):
         with open(table_file, encoding="utf-8") as f:
             header = f.readline().rstrip("\n").split("\t")
+            keep = [i for i, col in enumerate(header)
+                    if col.strip() and not col.startswith("[SKIP]")]
             for line in f:
                 values = line.rstrip("\n").split("\t")
-                text = " ".join(v for v in values if v)
+                words = [values[i].strip() for i in keep
+                         if i < len(values) and values[i].strip()]
+                text = re.sub(r"\s+#\S+.*$", "", " ".join(words)).strip()
                 if text:
                     rows.append({"table": table_file.stem, "text": text,
                                  "columns": dict(zip(header, values))})
@@ -85,16 +100,19 @@ def main():
 
     rng = random.Random(args.seed)
     rows = load_worldtree_rows(args.worldtree)
+    by_table = defaultdict(list)
+    for r in rows:
+        by_table[r["table"]].append(r)
     templates = load_templates(args.templates)
     bm25 = BM25Okapi([r["text"].lower().split() for r in rows])
 
     pool = defaultdict(list)  # transformation name -> instances
-    table_names = sorted({r["table"] for r in rows})
+    table_names = sorted(by_table)
     tries = 0
     while tries < 200000 and len(pool["Origin"]) < args.per_group:
         tries += 1
         table = rng.choice(table_names)
-        p1 = rng.choice([r for r in rows if r["table"] == table])
+        p1 = rng.choice(by_table[table])
         middle = extract_middle_term(p1["text"], table, templates)
         if not middle:
             continue

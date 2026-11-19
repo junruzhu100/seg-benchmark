@@ -52,6 +52,14 @@ transformations — is released in `src/pipeline/` and described in the paper
 provided in `examples/` (also shown in Figure 1 and Appendix A.5 / Table A2 of
 the paper). See `docs/DATA_AVAILABILITY.md` for details.
 
+The tablestore snapshot used for the reconstruction in Section 3.6 is
+**WorldTree V2.1 (February 2020)**, distributed as
+`WorldtreeExplanationCorpusV2.1_Feb2020.zip` from the
+[Explanation Bank](http://www.cognitiveai.org/explanationbank). Its
+`tablestore/v2.1/tables/` directory contains exactly the 81 tables described
+in the paper (the V2.1 README records "Tablestore refactor, now includes 81
+tables"), and `tablestore/v2.1/tableindex.txt` lists all 81 table files.
+
 ## Reproduction overview
 
 ```bash

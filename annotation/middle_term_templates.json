@@ -28,7 +28,7 @@
     "preferred_columns": [
       "CAUSE-AGENT"
     ],
-    "pattern": "(?P<middle>.+?)(?: \\w+ly)? causes? .+"
+    "pattern": "(?P<middle>.+?) (?:usually |sometimes |often |always |rarely |generally |can |could |may |might |will )*causes? .+"
   },
   "PART-OF": {
     "required_columns": [
@@ -38,7 +38,7 @@
     "preferred_columns": [
       "PART-PROPERTY"
     ],
-    "pattern": "(?P<middle>.+?) is part of .+"
+    "pattern": "(?P<middle>.+?) (?:is|are) (?:a )?part of .+"
   },
   "PROPERTY": {
     "required_columns": [
