@@ -16,21 +16,21 @@ table**. For each table, a template defines:
   "IF-THEN": {
     "required_columns": ["CONDITION", "OUTCOME"],
     "preferred_columns": ["CONDITION-SUBJECT", "OUTCOME-SUBJECT"],
-    "pattern": "if (?P<middle>.+?), then .+",
+    "pattern": "if (?P<middle>.+?) \\w+,? then .+",
     "example_p1": "if the temperature of the liquid decreases, then the liquid will freeze",
     "middle_term": "the temperature of the liquid"
   },
   "KIND-OF": {
     "required_columns": ["MEMBER", "CATEGORY"],
     "preferred_columns": ["MEMBER-PROPERTY"],
-    "pattern": "(?P<middle>.+?) is a kind of .+",
+    "pattern": "(?P<middle>.+?) (?:is|are) a kind of .+",
     "example_p1": "trilobite fossils are a kind of index fossil",
     "middle_term": "trilobite fossils"
   },
   "CAUSE": {
     "required_columns": ["CAUSE", "EFFECT"],
     "preferred_columns": ["CAUSE-AGENT"],
-    "pattern": "(?P<middle>.+?) causes? .+",
+    "pattern": "(?P<middle>.+?)(?: \\w+ly)? causes? .+",
     "example_p1": "using less resources usually causes money to be saved",
     "middle_term": "using less resources"
   }

@@ -1,27 +1,53 @@
 {
   "IF-THEN": {
-    "required_columns": ["CONDITION", "OUTCOME"],
-    "preferred_columns": ["CONDITION-SUBJECT", "OUTCOME-SUBJECT"],
-    "pattern": "if (?P<middle>.+?), then .+"
+    "required_columns": [
+      "CONDITION",
+      "OUTCOME"
+    ],
+    "preferred_columns": [
+      "CONDITION-SUBJECT",
+      "OUTCOME-SUBJECT"
+    ],
+    "pattern": "if (?P<middle>.+?) \\w+,? then .+"
   },
   "KIND-OF": {
-    "required_columns": ["MEMBER", "CATEGORY"],
-    "preferred_columns": ["MEMBER-PROPERTY"],
-    "pattern": "(?P<middle>.+?) is a kind of .+"
+    "required_columns": [
+      "MEMBER",
+      "CATEGORY"
+    ],
+    "preferred_columns": [
+      "MEMBER-PROPERTY"
+    ],
+    "pattern": "(?P<middle>.+?) (?:is|are) a kind of .+"
   },
   "CAUSE": {
-    "required_columns": ["CAUSE", "EFFECT"],
-    "preferred_columns": ["CAUSE-AGENT"],
-    "pattern": "(?P<middle>.+?) causes? .+"
+    "required_columns": [
+      "CAUSE",
+      "EFFECT"
+    ],
+    "preferred_columns": [
+      "CAUSE-AGENT"
+    ],
+    "pattern": "(?P<middle>.+?)(?: \\w+ly)? causes? .+"
   },
   "PART-OF": {
-    "required_columns": ["PART", "WHOLE"],
-    "preferred_columns": ["PART-PROPERTY"],
+    "required_columns": [
+      "PART",
+      "WHOLE"
+    ],
+    "preferred_columns": [
+      "PART-PROPERTY"
+    ],
     "pattern": "(?P<middle>.+?) is part of .+"
   },
   "PROPERTY": {
-    "required_columns": ["ENTITY", "PROPERTY"],
-    "preferred_columns": ["VALUE"],
+    "required_columns": [
+      "ENTITY",
+      "PROPERTY"
+    ],
+    "preferred_columns": [
+      "VALUE"
+    ],
     "pattern": "(?P<middle>.+?) is .+"
   }
 }

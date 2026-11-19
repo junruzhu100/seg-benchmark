@@ -18,7 +18,7 @@ from elasticsearch.helpers import bulk
 
 
 def iter_worldtree_rows(tables_dir: Path):
-    """Yield one document per WorldTable row.
+    """Yield one document per WorldTree row.
 
     Each document keeps the table name (the relation type), the row id, and
     every column so that middle-term templates (annotation/middle_term_templates.md)

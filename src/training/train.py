@@ -12,7 +12,8 @@ section:
   - single Tesla V100 GPU
 
 Tasks (paper, Section 2.2.1, Task Definition):
-  classification : output the judgment token (valid entailment exists / NVE)
+  classification : output the binary label "yes" (premises have a valid
+                   entailment) or "no" (otherwise)
   generation     : output the entailment sentence (instances with valid
                    entailments only)
   multitask      : output either the short phrase "no valid entailment" or
@@ -25,6 +26,16 @@ import subprocess
 import yaml
 
 NVE_PHRASE = "no valid entailment"  # multitask output for NVE (paper, Task 3)
+
+# config arch -> fairseq arch (pre-trained baselines use fairseq's registered
+# architectures; GPT2-large follows a causal language-modeling objective, see
+# Appendix A.4 of the paper)
+FAIRSEQ_ARCH = {
+    "t5-large": "t5-large",
+    "bart-large": "bart_large",
+    "gpt2-large": "gpt2_large",
+    "lstm": "lstm",
+}
 
 
 def load_config(path):
@@ -44,11 +55,17 @@ def load_config(path):
 
 def build_fairseq_cmd(cfg, task, split):
     tr, gen = cfg["training"], cfg["generation"]
+    arch = FAIRSEQ_ARCH[cfg["model"]["arch"]]
+    pretrained = cfg["model"].get("pretrained_from")
+    # GPT2 is finetuned by concatenating premises and conclusions with a causal
+    # language modeling objective (paper, Appendix A.4); the other baselines
+    # use the seq2seq translation task.
+    is_causal_lm = cfg["model"]["arch"].startswith("gpt2")
     cmd = [
         "fairseq-train" if split == "train" else "fairseq-generate",
         cfg["data"]["train"] if split == "train" else cfg["data"]["test"],
-        "--task", "translation",
-        "--arch", cfg["model"]["arch"] if cfg["model"]["arch"] == "lstm" else "transformer",
+        "--task", "language_modeling" if is_causal_lm else "translation",
+        "--arch", arch,
         "--criterion", "label_smoothed_cross_entropy",
         "--label-smoothing", str(cfg["loss"]["label_smoothing"]),
         "--optimizer", cfg["optimization"]["optimizer"],
@@ -56,8 +73,11 @@ def build_fairseq_cmd(cfg, task, split):
         "--batch-size", str(cfg["batch"]["batch_size"]),
         "--max-epoch", str(tr["max_epoch"]),
         "--lr", str(tr["lr"]),
-        "--beam", str(gen["beam"]),
     ]
+    if split == "generate":
+        cmd += ["--beam", str(gen["beam"])]  # beam 1 for GPT2, 5 for the others
+    if pretrained:
+        cmd += ["--finetune-from-model", str(pretrained)]
     if cfg["model"]["arch"] == "lstm":
         cmd += [
             "--encoder-layers", str(cfg["model"]["encoder_layers"]),
@@ -74,7 +94,9 @@ def format_source(instance, task):
 
 def format_target(instance, task):
     if task == "classification":
-        return "valid entailment" if instance["label"] == "valid" else NVE_PHRASE
+        # binary label: "yes" for premises having valid entailments,
+        # "no" otherwise (paper, Section 2.2.1, Task 1)
+        return "yes" if instance["label"] == "valid" else "no"
     if task == "generation":
         return instance["conclusion"]
     return instance["conclusion"] if instance["label"] == "valid" else NVE_PHRASE

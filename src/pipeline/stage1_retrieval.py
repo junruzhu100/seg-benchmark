@@ -12,12 +12,15 @@ Implements the logical chain "P1 -> Middle Term -> P2 -> Entailment"
                              liquid") from P1.
   3. P2 Retrieval            Given P1 and the middle term, retrieve P2 from the
                              whole WorldTree with Elasticsearch; candidates are
-                             filtered by the relevance scores returned by the
-                             search engine, and at most 3 candidates are kept
-                             as P2.
+                             filtered by the relevance scores (>= 7) returned by
+                             the search engine, and at most 3 candidates are
+                             kept as P2.
   4. Human Annotation        Conclusions are annotated by a professional
                              annotation team (see annotation/guidelines.md and
                              review_protocol.md, Appendix A.6 of the paper).
+
+Per Appendix A.2, words are stemmed and stopwords are removed before the
+query is built.
 
 Output: JSONL, one base instance per line.
 """
@@ -26,15 +29,28 @@ import json
 import random
 
 from elasticsearch import Elasticsearch
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
 
 from src.pipeline.middle_term import extract_middle_term, load_templates
 
-MAX_P2_CANDIDATES = 3  # "we keep at most 3 candidates as P2" (paper, Stage 1)
+MAX_P2_CANDIDATES = 3    # "we keep at most 3 candidates as P2" (paper, Stage 1)
+MIN_RELEVANCE = 7.0      # "filtered based on the relevance scores (>= 7)" (paper, Stage 1)
+
+_STOPWORDS = set(stopwords.words("english"))
+_STEMMER = PorterStemmer()
+
+
+def _normalize_query(text):
+    """Stem words and remove stopwords before querying (paper, Appendix A.2)."""
+    return " ".join(
+        _STEMMER.stem(w) for w in text.lower().split() if w not in _STOPWORDS
+    )
 
 
 def retrieve_p1(es, index, rng):
     """Step 1: randomly select a relational table, then a sentence as P1."""
-    tables = [t["_id"] for t in es.search(
+    tables = [b["key"] for b in es.search(
         index=index, body={"size": 0, "aggs": {"t": {"terms": {"field": "table", "size": 81}}}}
     )["aggregations"]["t"]["buckets"]]
     table = rng.choice(tables)
@@ -48,16 +64,18 @@ def retrieve_p1(es, index, rng):
     return table, hit
 
 
-def retrieve_p2(es, index, p1_text, middle_term, table, rng):
-    """Step 3: Elasticsearch retrieval, relevance-score filtering, top-3."""
+def retrieve_p2(es, index, p1_text, middle_term, rng):
+    """Step 3: Elasticsearch retrieval, relevance-score (>= 7) filter, top-3."""
     res = es.search(index=index, body={
         "size": 50,
         "query": {"bool": {
-            "must": {"match": {"text": middle_term}},
+            "must": {"match": {"text": _normalize_query(middle_term)}},
             "must_not": {"match_phrase": {"text": p1_text}},
         }},
     })
-    candidates = [h for h in res["hits"]["hits"] if h["_score"] > 0]
+    # candidates are filtered by the relevance scores (>= 7) returned by the
+    # search engine, and at most 3 candidates are kept as P2 (paper, Stage 1)
+    candidates = [h for h in res["hits"]["hits"] if h["_score"] >= MIN_RELEVANCE]
     rng.shuffle(candidates)
     return [h["_source"] for h in candidates[:MAX_P2_CANDIDATES]]
 
@@ -83,7 +101,7 @@ def main():
             middle = extract_middle_term(p1["text"], table, templates)
             if not middle:
                 continue
-            for j, p2 in enumerate(retrieve_p2(es, args.index, p1["text"], middle, table, rng)):
+            for j, p2 in enumerate(retrieve_p2(es, args.index, p1["text"], middle, rng)):
                 fout.write(json.dumps({
                     "id": f"stage1-{i}-{j}",
                     "group_id": f"stage1-{i}",       # same original instance -> same split partition

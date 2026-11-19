@@ -6,6 +6,11 @@ nltk>=3.8.0
 scikit-learn>=1.2.0
 pyyaml>=6.0
 
+# Stage 2 logical-structure transformations (Appendix A.3): Paraphrase /
+# Negation / DoubleNegation are produced with TextFlint
+# (BackTrans / ReverseNeg / DoubleDenial)
+textflint>=0.0.3
+
 # Optional heavy dependencies used by the Stage 2 lexical-substitution
 # pipeline (Appendix A.3); the pipeline degrades gracefully without them:
 #   bert-wsd        # BERT-based word-sense disambiguation

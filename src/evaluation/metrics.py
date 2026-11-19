@@ -60,8 +60,18 @@ def group_accuracy(instances, correct):
 
 
 def classification_correct(pred, gold):
+    """Task 1 label check: "yes" = premises have a valid entailment,
+    "no" = otherwise (paper, Section 2.2.1, Task 1)."""
     pred_t = pred.strip().lower()
-    return (pred_t == "valid entailment") == (gold["label"] == "valid")
+    return (pred_t == "yes") == (gold["label"] == "valid")
+
+
+def multitask_category_correct(pred, gold):
+    """Category accuracy in the multi-task setting: the model must output the
+    NVE phrase iff no valid entailment exists (paper, Table 7 caption,
+    condition (1))."""
+    pred_is_nve = pred.strip().lower() == NVE_PHRASE
+    return pred_is_nve == (gold["label"] != "valid")
 
 
 def multitask_valid(pred, gold):

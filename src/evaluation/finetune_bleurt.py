@@ -11,6 +11,7 @@ BLEURT† reaches tau = 0.653 with human ratings in the paper (Table 4).
 """
 import argparse
 import json
+import os
 import random
 
 
@@ -36,14 +37,15 @@ def main():
     #   python -m bleurt.finetune \
     #     --init_checkpoint=BLEURT-20 \
     #     --train_tfrecord=train.tfrecord --dev_tfrecord=test.tfrecord
-    with open("train.jsonl", "w", encoding="utf-8") as f:
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "train.jsonl"), "w", encoding="utf-8") as f:
         for p in train:
             f.write(json.dumps(p, ensure_ascii=False) + "\n")
-    with open("test.jsonl", "w", encoding="utf-8") as f:
+    with open(os.path.join(args.out, "test.jsonl"), "w", encoding="utf-8") as f:
         for p in test:
             f.write(json.dumps(p, ensure_ascii=False) + "\n")
-    print(f"wrote {len(train)} train / {len(test)} test pairs; "
-          "fine-tune BLEURT-20 on train.jsonl (see module docstring)")
+    print(f"wrote {len(train)} train / {len(test)} test pairs to {args.out}; "
+          "fine-tune BLEURT-20 on them (see module docstring)")
 
 
 if __name__ == "__main__":

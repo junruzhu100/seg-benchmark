@@ -13,9 +13,12 @@ The 7 transformations and their functions (paper, Table 2):
     DoubleNegation   e.g., "will decrease -> will not increase"
     Paraphrase       e.g., "The temperature of the liquid -> The liquid's temperature"
 
-Lexical substitutions draw replacement words from WordNet senses,
-disambiguated by a BERT-based word-sense-disambiguation model, followed by
-grammar correction (Appendix A.3; see src/pipeline/lexical_substitution.py).
+Lexical substitutions (the first four transformations) draw replacement words
+from WordNet senses, disambiguated by a BERT-based word-sense-disambiguation
+model; the latter three (Paraphrase / Negation / DoubleNegation) are produced
+with TextFlint (BackTrans / ReverseNeg / DoubleDenial). All transformed
+premises go through Gingerit grammar correction
+(Appendix A.3; see src/pipeline/lexical_substitution.py).
 
 After transformation, premises are annotated with the same procedure as in
 Stage 1 (either a valid entailment or the NVE label), producing 8,304

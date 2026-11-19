@@ -54,8 +54,8 @@ the **same procedure as in Stage 1** is used to annotate the result
 Middle terms are extracted with human-designed templates (Appendix A.2;
 see `middle_term_templates.md`). For each WorldTree table, the templates
 define the **required** and **preferred** columns used for premise retrieval.
-Retrieved P2 candidates are ranked by Elasticsearch relevance scores, and at
-most three candidates are retained per middle term.
+Retrieved P2 candidates are filtered by the Elasticsearch relevance scores
+(>= 7), and at most three candidates are retained per middle term.
 
 For the lexical substitutions in Stage 2, replacement words are drawn from
 **WordNet senses disambiguated by a BERT-based word-sense-disambiguation

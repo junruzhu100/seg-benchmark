@@ -16,6 +16,7 @@ from src.evaluation.metrics import (
     accuracy,
     classification_correct,
     group_accuracy,
+    multitask_category_correct,
     multitask_valid,
     pairwise_accuracy,
 )
@@ -59,8 +60,8 @@ def main():
 
     mt = [i for i in insts if i["task"] == "multitask"]
     if mt:
-        c = lambda i: classification_correct(i["prediction"], i)  # noqa: E731
-        v = lambda i: multitask_valid(i["prediction"], i)         # noqa: E731
+        c = lambda i: multitask_category_correct(i["prediction"], i)  # noqa: E731
+        v = lambda i: multitask_valid(i["prediction"], i)             # noqa: E731
         print("multitask")
         print(f"  accuracy  standard {accuracy(mt, c):.1%}  pairwise {pairwise_accuracy(mt, c):.1%}  group {group_accuracy(mt, c):.1%}")
         print(f"  validation standard {accuracy(mt, v):.1%}  pairwise {pairwise_accuracy(mt, v):.1%}  group {group_accuracy(mt, v):.1%}")
