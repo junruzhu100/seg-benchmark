@@ -95,6 +95,8 @@ def main():
     ap.add_argument("--out", default="data/subset600.jsonl")
     ap.add_argument("--annotation-csv", default="data/subset600_for_annotation.csv")
     ap.add_argument("--per-group", type=int, default=PER_GROUP)
+    ap.add_argument("--max-tries", type=int, default=200000,
+                    help="sampling attempts before giving up (groups may fall short)")
     ap.add_argument("--seed", type=int, default=13)
     args = ap.parse_args()
 
@@ -108,8 +110,15 @@ def main():
 
     pool = defaultdict(list)  # transformation name -> instances
     table_names = sorted(by_table)
+    # Keep sampling until every group (Origin + the 7 transformations) reaches
+    # per_group, so the subset stays stratified per_group x 8 as stated in
+    # Section 3.6. Transformations with low rule-based success (e.g. Paraphrase
+    # without TextFlint) simply need more samples; install textflint for the
+    # full Appendix A.3 behaviour.
+    target_groups = ["Origin"] + list(TRANSFORMATIONS)
+    seen = defaultdict(set)  # group -> {(premise1, premise2)} for de-duplication
     tries = 0
-    while tries < 200000 and len(pool["Origin"]) < args.per_group:
+    while tries < args.max_tries and any(len(pool[g]) < args.per_group for g in target_groups):
         tries += 1
         table = rng.choice(table_names)
         p1 = rng.choice(by_table[table])
@@ -132,17 +141,24 @@ def main():
         base["stage"] = 1
         base["conclusion"] = None
         base["label"] = None
-        pool["Origin"].append(base)
+        key = (base["premise1"], base["premise2"])
+        if key not in seen["Origin"]:
+            seen["Origin"].add(key)
+            pool["Origin"].append(base)
         # apply the 7 transformations to the same premise pair
         for name, fn in TRANSFORMATIONS.items():
             new_p2, changed = fn(base["premise2"], middle)
             if not changed:
+                continue
+            tkey = (base["premise1"], new_p2)
+            if tkey in seen[name]:
                 continue
             inst = dict(base)
             inst["id"] = f'{base["group_id"]}-{name.lower()}'
             inst["transformation"] = name
             inst["stage"] = 2
             inst["premise2"] = new_p2
+            seen[name].add(tkey)
             pool[name].append(inst)
 
     subset = []
