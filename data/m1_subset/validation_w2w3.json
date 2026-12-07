@@ -1,0 +1,20 @@
+{
+ "w3": {
+  "rows_with_middle": 5261,
+  "rows_total": 9727,
+  "tables_covered": 42,
+  "tables_total": 81
+ },
+ "w2": {
+  "n": 500,
+  "cand_nonempty": 463,
+  "cand_nonempty_rate": 0.926,
+  "mid_in_cand": 305,
+  "mid_in_cand_rate": 0.61,
+  "cross_table": 439,
+  "cross_table_rate": 0.878,
+  "hit3": 244,
+  "hit3_rate": 0.488,
+  "mrr": 0.4063333333333335
+ }
+}

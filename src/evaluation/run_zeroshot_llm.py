@@ -31,6 +31,7 @@ import json
 import os
 import random
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
@@ -96,13 +97,24 @@ def main():
     preds = []
     with open(out_path, "w", encoding="utf-8") as f:
         for k, inst in enumerate(insts):
-            resp = client.chat.completions.create(
-                model=args.model,
-                temperature=0,
-                messages=[{"role": "system", "content": SYSTEM},
-                          {"role": "user", "content": build_prompt(inst, args.task)}],
-            )
-            pred = resp.choices[0].message.content.strip()
+            pred = None
+            for attempt in range(4):  # retry with backoff on transient errors
+                try:
+                    resp = client.chat.completions.create(
+                        model=args.model,
+                        temperature=0,
+                        messages=[{"role": "system", "content": SYSTEM},
+                                  {"role": "user", "content": build_prompt(inst, args.task)}],
+                    )
+                    pred = resp.choices[0].message.content.strip()
+                    break
+                except Exception as e:
+                    if attempt == 3:
+                        raise
+                    wait = 2 ** attempt * 2
+                    print(f"  retry {attempt + 1}/3 for {inst['id']} "
+                          f"after {type(e).__name__}; waiting {wait}s")
+                    time.sleep(wait)
             rec = dict(inst)
             rec["task"] = args.task
             rec["prediction"] = pred
