@@ -50,7 +50,7 @@
 48,recon-323-hyponym,Qwen/Qwen2.5-72B-Instruct,size is an extensive property,shrinking decreases circumference,no valid entailment,no valid entailment,1,
 49,recon-59-hypernym,Qwen/Qwen2.5-72B-Instruct,plastic is durable,solid tape is made of plastic,no valid entailment,Solid tape is durable.,1,
 50,recon-159-doublenegation,Qwen/Qwen2.5-72B-Instruct,An example of a solution is vinegar mixed with water,a solution is not a mixture,no valid entailment,no valid entailment,1,
-51,recon-115-hypernym,Qwen/Qwen2.5-72B-Instruct,biomass is a renewable resource,wood is a kind of fuel,no valid entailment,no valid entailment,0,draft: invalid (wrong category or content not jointly derivable)
+51,recon-115-hypernym,Qwen/Qwen2.5-72B-Instruct,biomass is a renewable resource,wood is a kind of fuel,no valid entailment,no valid entailment,1,human-reviewed override
 52,recon-226-negation,Qwen/Qwen2.5-72B-Instruct,sand is insoluble in water,sand dunes are not made of sand,no valid entailment,no valid entailment,1,
 53,recon-348-synonym,Qwen/Qwen2.5-72B-Instruct,winter is the opposite of summer,spring follows wintertime,no valid entailment,no valid entailment,0,draft: invalid (wrong category or content not jointly derivable)
 54,recon-247-doublenegation,Qwen/Qwen2.5-72B-Instruct,aspect is similar to property,aspect of something is not similar to part of something,no valid entailment,no valid entailment,1,

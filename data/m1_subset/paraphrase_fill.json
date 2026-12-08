@@ -1,0 +1,446 @@
+[
+ {
+  "group_id": "recon-32",
+  "premise1": "wax is an electrical; electrical energy insulator",
+  "premise2": "a wax crayon is made of wax",
+  "middle_term": "wax"
+ },
+ {
+  "group_id": "recon-11",
+  "premise1": "round seed is a dominant trait in pea plants",
+  "premise2": "to round means to make more round",
+  "middle_term": "round seed"
+ },
+ {
+  "group_id": "recon-166",
+  "premise1": "rubber is thermal;thermal energy insulator",
+  "premise2": "a rubber brush is made of rubber",
+  "middle_term": "rubber"
+ },
+ {
+  "group_id": "recon-183",
+  "premise1": "warm is the opposite of cool",
+  "premise2": "warm means warm temperature",
+  "middle_term": "warm"
+ },
+ {
+  "group_id": "recon-27",
+  "premise1": "a part of something is a property of that something",
+  "premise2": "a part of something means a characteristic of something",
+  "middle_term": "a part of something"
+ },
+ {
+  "group_id": "recon-196",
+  "premise1": "if too much water is removed from a location then the water may become used up",
+  "premise2": "too much water has a negative impact on the growth of a plant",
+  "middle_term": "too much water is removed from a"
+ },
+ {
+  "group_id": "recon-93",
+  "premise1": "bone is hard",
+  "premise2": "a bone is a part of a body",
+  "middle_term": "bone"
+ },
+ {
+  "group_id": "recon-125",
+  "premise1": "rubber is durable",
+  "premise2": "rubber is usually flexible",
+  "middle_term": "rubber"
+ },
+ {
+  "group_id": "recon-97",
+  "premise1": "an amphibian is cold-blooded",
+  "premise2": "an amphibian is a kind of vertebrate",
+  "middle_term": "an amphibian"
+ },
+ {
+  "group_id": "recon-36",
+  "premise1": "cementing is similar to hardening",
+  "premise2": "sedimentary rocks are formed by sediment; materials that settle compacting; cementing together",
+  "middle_term": "cementing"
+ },
+ {
+  "group_id": "recon-82",
+  "premise1": "conservation is often conserving natural resources",
+  "premise2": "An example of conservation is not using fossil fuel",
+  "middle_term": "conservation"
+ },
+ {
+  "group_id": "recon-155",
+  "premise1": "an object is made of its parts",
+  "premise2": "liquid carrying an object means liquid pushing an object",
+  "middle_term": "an object"
+ },
+ {
+  "group_id": "recon-61",
+  "premise1": "Mexico is located in the northern hemisphere",
+  "premise2": "Mexico City; Mexico, D.F. is a federal district located in Mexico",
+  "middle_term": "Mexico"
+ },
+ {
+  "group_id": "recon-10",
+  "premise1": "chemical change is the opposite of physical change",
+  "premise2": "chemical reactions cause chemical change",
+  "middle_term": "chemical change"
+ },
+ {
+  "group_id": "recon-18",
+  "premise1": "water vapor is found in the atmosphere",
+  "premise2": "breath contains water vapor",
+  "middle_term": "water vapor"
+ },
+ {
+  "group_id": "recon-142",
+  "premise1": "water is in the gas state , called water vapor; steam , for temperatures between 373; 212; 100 and 100000000000 K; F; C",
+  "premise2": "a water reservoir stores water",
+  "middle_term": "water"
+ },
+ {
+  "group_id": "recon-182",
+  "premise1": "soft iron; iron is always ferromagnetic; magnetic",
+  "premise2": "down is soft",
+  "middle_term": "soft iron; iron"
+ },
+ {
+  "group_id": "recon-128",
+  "premise1": "pure water is 7 in pH level which makes it neutral",
+  "premise2": "pure water is neutral; 7 in pH level",
+  "middle_term": "pure water"
+ },
+ {
+  "group_id": "recon-43",
+  "premise1": "air is a mixture",
+  "premise2": "sound can travel through air by vibrating air",
+  "middle_term": "air"
+ },
+ {
+  "group_id": "recon-20",
+  "premise1": "the amount of daylight is greatest in the summer",
+  "premise2": "amount of daylight means length of daylight",
+  "middle_term": "the amount of daylight"
+ },
+ {
+  "group_id": "recon-109",
+  "premise1": "a desert environment usually is hot in temperature",
+  "premise2": "a desert environment is dry",
+  "middle_term": "a desert environment usually"
+ },
+ {
+  "group_id": "recon-78",
+  "premise1": "clear glass is transparent in opacity",
+  "premise2": "clear glass is transparent",
+  "middle_term": "clear glass"
+ },
+ {
+  "group_id": "recon-119",
+  "premise1": "In the solution salt water , the solute is salt",
+  "premise2": "In the solution tea , the solute is tea mix",
+  "middle_term": "In the solution salt water , the solute"
+ },
+ {
+  "group_id": "recon-193",
+  "premise1": "white fur is a recessive trait in mouse",
+  "premise2": "white fur is a recessive trait in guinea pig",
+  "middle_term": "white fur"
+ },
+ {
+  "group_id": "recon-153",
+  "premise1": "climate is the usual kind of weather in a location over a period of time",
+  "premise2": "climate is a property of environment",
+  "middle_term": "climate"
+ },
+ {
+  "group_id": "recon-151",
+  "premise1": "size is an extensive property",
+  "premise2": "largest means greatest in size",
+  "middle_term": "size"
+ },
+ {
+  "group_id": "recon-171",
+  "premise1": "energy conversion is similar to energy transformation",
+  "premise2": "conversion is a kind of process",
+  "middle_term": "energy conversion"
+ },
+ {
+  "group_id": "recon-100",
+  "premise1": "the immature; young; baby form of a dog is called a puppy",
+  "premise2": "the immature; young; baby form of a butterfly is called a caterpillar",
+  "middle_term": "the immature; young; baby form of a dog"
+ },
+ {
+  "group_id": "recon-95",
+  "premise1": "a dry environment is low in availability of water",
+  "premise2": "a dry environment contains little water",
+  "middle_term": "a dry environment"
+ },
+ {
+  "group_id": "recon-137",
+  "premise1": "An insect is a pollinating animal",
+  "premise2": "an insect has three body parts",
+  "middle_term": "An insect"
+ },
+ {
+  "group_id": "recon-50",
+  "premise1": "bacteria can cause people to become ill",
+  "premise2": "bacteria sometimes cause disease",
+  "middle_term": "bacteria"
+ },
+ {
+  "group_id": "recon-30",
+  "premise1": "mud is a mixture of soil and water",
+  "premise2": "rolling in mud is a learned behavior",
+  "middle_term": "mud"
+ },
+ {
+  "group_id": "recon-162",
+  "premise1": "a cat is a kind of animal",
+  "premise2": "a cat is a kind of mammal",
+  "middle_term": "a cat"
+ },
+ {
+  "group_id": "recon-161",
+  "premise1": "vinegar is acidic",
+  "premise2": "vinegar is a kind of acid",
+  "middle_term": "vinegar"
+ },
+ {
+  "group_id": "recon-55",
+  "premise1": "sodium chloride is always made of chemically combined chlorine and sodium",
+  "premise2": "table salt means sodium chloride",
+  "middle_term": "sodium chloride"
+ },
+ {
+  "group_id": "recon-191",
+  "premise1": "metal is an electrical; electrical energy conductor",
+  "premise2": "metal rusts",
+  "middle_term": "metal"
+ },
+ {
+  "group_id": "recon-26",
+  "premise1": "An example of a suspension is oil mixed with water",
+  "premise2": "An example of an adaptation is a a cactus spine",
+  "middle_term": "An example of a suspension"
+ },
+ {
+  "group_id": "recon-185",
+  "premise1": "salt is soluble in water",
+  "premise2": "table salt is a kind of salt",
+  "middle_term": "salt"
+ },
+ {
+  "group_id": "recon-110",
+  "premise1": "mass; weight is an extensive property",
+  "premise2": "mass; weight is a property of matter; objects; materials",
+  "middle_term": "mass; weight"
+ },
+ {
+  "group_id": "recon-35",
+  "premise1": "In the solution sugar water , the solvent is water",
+  "premise2": "In the solution salt water , the solvent is water",
+  "middle_term": "In the solution sugar water , the solvent"
+ },
+ {
+  "group_id": "recon-4",
+  "premise1": "a girl is a kind of young; female human",
+  "premise2": "a girl is a kind of organism",
+  "middle_term": "a girl"
+ },
+ {
+  "group_id": "recon-64",
+  "premise1": "the amount of daylight is least on the winter solstice",
+  "premise2": "period of daylight is synonymous with amount of daylight",
+  "middle_term": "the amount of daylight"
+ },
+ {
+  "group_id": "recon-132",
+  "premise1": "plastic is durable",
+  "premise2": "a plastic spoon is made of plastic",
+  "middle_term": "plastic"
+ },
+ {
+  "group_id": "recon-139",
+  "premise1": "water expanding when it freezes is a physical property of water",
+  "premise2": "when a body of water receives more water than it can hold , a flood occurs",
+  "middle_term": "water expanding when it freezes"
+ },
+ {
+  "group_id": "recon-145",
+  "premise1": "temperature is an intensive property",
+  "premise2": "temperature drop means temperature decrease",
+  "middle_term": "temperature"
+ },
+ {
+  "group_id": "recon-106",
+  "premise1": "a mammal is warm-blooded",
+  "premise2": "a mammal usually has fur",
+  "middle_term": "a mammal"
+ },
+ {
+  "group_id": "recon-79",
+  "premise1": "An example of a physical change is a phase change",
+  "premise2": "An example of a physical cycle is the water cycle",
+  "middle_term": "An example of a physical change"
+ },
+ {
+  "group_id": "recon-112",
+  "premise1": "aluminum is recyclable",
+  "premise2": "discarding aluminum cans wastes aluminum",
+  "middle_term": "aluminum"
+ },
+ {
+  "group_id": "recon-115",
+  "premise1": "biomass is a renewable resource",
+  "premise2": "wood is a kind of biomass",
+  "middle_term": "biomass"
+ },
+ {
+  "group_id": "recon-146",
+  "premise1": "silver is chemically reactive to nitric acid",
+  "premise2": "silver reacts with nitric acid",
+  "middle_term": "silver"
+ },
+ {
+  "group_id": "recon-165",
+  "premise1": "water is in the liquid state , called liquid water , for temperatures between 273; 32; 0 and 373; 212; 100 K; F; C",
+  "premise2": "a water reservoir stores water",
+  "middle_term": "water"
+ },
+ {
+  "group_id": "recon-85",
+  "premise1": "altitude is the distance from the ground to an object in the sky",
+  "premise2": "high means great in altitude",
+  "middle_term": "altitude"
+ },
+ {
+  "group_id": "recon-17",
+  "premise1": "salad is a mixture",
+  "premise2": "fruit salad often is made of fruit",
+  "middle_term": "salad"
+ },
+ {
+  "group_id": "recon-143",
+  "premise1": "skin is flexible",
+  "premise2": "an amphibian has smooth skin",
+  "middle_term": "skin"
+ },
+ {
+  "group_id": "recon-72",
+  "premise1": "a dense forest environment often is dark in color",
+  "premise2": "a forest is a kind of environment",
+  "middle_term": "a dense forest environment often"
+ },
+ {
+  "group_id": "recon-159",
+  "premise1": "An example of a solution is vinegar mixed with water",
+  "premise2": "a solution is a mixture",
+  "middle_term": "An example of a solution"
+ },
+ {
+  "group_id": "recon-38",
+  "premise1": "the mature; adult form of a tadpole is called a frog",
+  "premise2": "the mature; adult form of a kitten is called a cat",
+  "middle_term": "the mature; adult form of a tadpole"
+ },
+ {
+  "group_id": "recon-69",
+  "premise1": "The chemical symbol for helium is He",
+  "premise2": "the chemical symbol for helium is He",
+  "middle_term": "The chemical symbol for helium"
+ },
+ {
+  "group_id": "recon-76",
+  "premise1": "V-shaped; widow's peak hairline is a dominant trait in human",
+  "premise2": "straight hairline is a recessive trait in human",
+  "middle_term": "V-shaped; widow's peak hairline"
+ },
+ {
+  "group_id": "recon-5",
+  "premise1": "the immature; young; baby form of a frog is called a tadpole",
+  "premise2": "the immature; young; baby form of a dog is called a puppy",
+  "middle_term": "the immature; young; baby form of a frog"
+ },
+ {
+  "group_id": "recon-102",
+  "premise1": "physical fitness is an acquired characteristic",
+  "premise2": "exercise means physical fitness",
+  "middle_term": "physical fitness"
+ },
+ {
+  "group_id": "recon-180",
+  "premise1": "soil is a mixture",
+  "premise2": "soil loss causes grooves in soil",
+  "middle_term": "soil"
+ },
+ {
+  "group_id": "recon-136",
+  "premise1": "brick is an electrical; electrical energy insulator",
+  "premise2": "a brick is a kind of object",
+  "middle_term": "brick"
+ },
+ {
+  "group_id": "recon-63",
+  "premise1": "paper is fragile",
+  "premise2": "paper cups are made of paper",
+  "middle_term": "paper"
+ },
+ {
+  "group_id": "recon-148",
+  "premise1": "an instrument is a piece of equipment",
+  "premise2": "instrument means tool",
+  "middle_term": "an instrument"
+ },
+ {
+  "group_id": "recon-44",
+  "premise1": "a mammal is warm-blooded",
+  "premise2": "a cat is a kind of mammal",
+  "middle_term": "a mammal"
+ },
+ {
+  "group_id": "recon-84",
+  "premise1": "a desert environment is low in availability of water; availability of food",
+  "premise2": "a desert environment is dry",
+  "middle_term": "a desert environment"
+ },
+ {
+  "group_id": "recon-59",
+  "premise1": "plastic is durable",
+  "premise2": "plastic tape is made of plastic",
+  "middle_term": "plastic"
+ },
+ {
+  "group_id": "recon-147",
+  "premise1": "light is made of photons",
+  "premise2": "light means light energy",
+  "middle_term": "light"
+ },
+ {
+  "group_id": "recon-2",
+  "premise1": "plants are a kind of resource",
+  "premise2": "fake plants uses less water than real plants",
+  "middle_term": "plants"
+ },
+ {
+  "group_id": "recon-9",
+  "premise1": "frosted glass is translucent in opacity",
+  "premise2": "frosted glass is translucent",
+  "middle_term": "frosted glass"
+ },
+ {
+  "group_id": "recon-37",
+  "premise1": "subduct under is similar to settle below",
+  "premise2": "groundwater is located under ground; underground",
+  "middle_term": "subduct under"
+ },
+ {
+  "group_id": "recon-86",
+  "premise1": "moons; comets; planets are part of the solar system",
+  "premise2": "moons orbit planets",
+  "middle_term": "moons; comets; planets"
+ },
+ {
+  "group_id": "recon-6",
+  "premise1": "an anemometer is used to measure wind speed",
+  "premise2": "an environment means an area",
+  "middle_term": "an anemometer"
+ }
+]
