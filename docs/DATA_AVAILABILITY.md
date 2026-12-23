@@ -21,6 +21,10 @@
 - **Representative annotated examples** — provided in `examples/`
   (identical to Figure 1 and Appendix A.5 / Table A2 of the paper).
 
-The full dataset is being re-released through the construction pipeline in
-this repository; in the meantime, reconstructed instances are available from
-the corresponding author upon request (zhujr@uta.edu.cn).
+The released materials comprise the training code, hyperparameter
+configurations, annotation templates and guidelines, the full construction
+pipeline, the 600-instance evaluation subset with its labels and human-review
+artifacts, the zero-shot LLM results, and the pipeline-validation script with
+per-table statistics. The premise-construction and transformation stages can be
+reproduced end-to-end from the public WorldTree knowledge base; instance labels
+require re-annotation following the released `annotation/guidelines.md`.

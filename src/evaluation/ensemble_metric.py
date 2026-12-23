@@ -3,7 +3,7 @@ metrics (BLEU, ROUGE-1, ROUGE-2, BERTScore, SentenceBERT) to predict human
 validity judgments (paper, Section 2.2.3 and Table 4).
 
 The ensemble metric reaches the highest correlation with human ratings
-among all automatic metrics in the paper (Pearson tau = 0.707).
+among all automatic metrics in the paper (correlation tau = 0.707, Table 4).
 """
 import numpy as np
 from sklearn.neural_network import MLPClassifier

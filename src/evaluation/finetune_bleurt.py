@@ -7,7 +7,7 @@ Protocol from the paper's footnote:
   - 800 pairs are used for fine-tuning and 200 for testing the correlation
     with human ratings.
 
-BLEURT† reaches tau = 0.653 with human ratings in the paper (Table 4).
+BLEURT† reaches τ = 0.653 with human ratings in the paper (Table 4).
 """
 import argparse
 import json

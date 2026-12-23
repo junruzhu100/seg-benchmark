@@ -92,9 +92,12 @@ python src/evaluation/run_eval.py --preds outputs/t5/pred.jsonl --split test
 python src/pipeline/reconstruct_subset.py --worldtree /path/to/worldtree/tables
 
 # 2. annotate following annotation/guidelines.md, then evaluate
+#    (models used in the paper: DeepSeek-V3 and Qwen2.5-72B-Instruct,
+#     called via SiliconFlow / DashScope compatible endpoints)
 export OPENAI_API_KEY=sk-...
 python src/evaluation/run_zeroshot_llm.py --data data/subset600_annotated.jsonl \
-    --model gpt-4o --task classification
+    --model deepseek-ai/DeepSeek-V3 --task classification \
+    --base-url https://api.siliconflow.cn/v1
 python src/evaluation/run_zeroshot_llm.py --data data/subset600_annotated.jsonl \
     --model qwen2.5-72b-instruct --task multitask \
     --base-url https://dashscope.aliyuncs.com/compatible-mode/v1

@@ -12,13 +12,14 @@ Protocol (Section 3.6):
     metrics: category accuracy plus standard validation judged by human
     evaluation on 100 randomly sampled outputs per model (Section 2.2.3).
 
-Works with any OpenAI-compatible chat API (GPT-4o, Qwen, DeepSeek, ...):
+Works with any OpenAI-compatible chat API (DeepSeek-V3, Qwen2.5, GPT-4o, ...):
 
   export OPENAI_API_KEY=sk-...
-  # GPT-4o (OpenAI):
+  # DeepSeek-V3 (SiliconFlow), one of the two models in Table 9:
   python src/evaluation/run_zeroshot_llm.py --data data/subset600_annotated.jsonl \
-      --model gpt-4o --task classification
-  # Qwen2.5-72B-Instruct (DashScope compatible mode):
+      --model deepseek-ai/DeepSeek-V3 --task classification \
+      --base-url https://api.siliconflow.cn/v1
+  # Qwen2.5-72B-Instruct (DashScope compatible mode), the other model in Table 9:
   python src/evaluation/run_zeroshot_llm.py --data data/subset600_annotated.jsonl \
       --model qwen2.5-72b-instruct --task multitask \
       --base-url https://dashscope.aliyuncs.com/compatible-mode/v1
