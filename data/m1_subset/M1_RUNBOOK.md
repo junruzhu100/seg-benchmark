@@ -1,12 +1,14 @@
 # M1 实测操作手册（DeepSeek-V3 + Qwen2.5-72B）
 
+> 历史操作记录：本文写作于实测启动前，第 2–4 步为当时的待办指令。最终执行的数字与偏差说明以 `data/m1_subset/README.md` 和论文第 3.6 节为准。
+
 ## 已完成（无需你操作）
 
 | 产物 | 路径 | 说明 |
 |---|---|---|
 | 重建子集 600 条 | `data/m1_subset/subset600.jsonl` | WorldTree V2.1 → 8 组×75，组内 (p1,p2) 去重 |
 | Paraphrase 补全 | `data/m1_subset/paraphrase_llm_draft.json` | 69 条 LLM 辅助改写（Claude，会话内），6 条规则兜底，论文需披露 |
-| 草稿标签 600 条 | `data/m1_subset/subset600_annotated.jsonl` | LLM 起草（valid=317 / nve=283），分布符合论文设计预期 |
+| 草稿标签 600 条 | `data/m1_subset/subset600_annotated.jsonl` | LLM 起草 + 作者核验，最终 valid=309 / nve=291（见 README.md 与论文 3.6 节） |
 | 人工抽检表 64 条 | `data/m1_subset/review_sample.csv` | 分层抽样 ~10%，8 组全覆盖 |
 | 构建/标注溯源 | `data/m1_subset/README.md` | 全部偏差如实记录 |
 

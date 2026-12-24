@@ -16,13 +16,13 @@ Works with any OpenAI-compatible chat API (DeepSeek-V3, Qwen2.5, GPT-4o, ...):
 
   export OPENAI_API_KEY=sk-...
   # DeepSeek-V3 (SiliconFlow), one of the two models in Table 9:
-  python src/evaluation/run_zeroshot_llm.py --data data/subset600_annotated.jsonl \
+  python src/evaluation/run_zeroshot_llm.py --data data/m1_subset/subset600_annotated.jsonl \
       --model deepseek-ai/DeepSeek-V3 --task classification \
       --base-url https://api.siliconflow.cn/v1
-  # Qwen2.5-72B-Instruct (DashScope compatible mode), the other model in Table 9:
-  python src/evaluation/run_zeroshot_llm.py --data data/subset600_annotated.jsonl \
-      --model qwen2.5-72b-instruct --task multitask \
-      --base-url https://dashscope.aliyuncs.com/compatible-mode/v1
+  # Qwen2.5-72B-Instruct (SiliconFlow), the other model in Table 9:
+  python src/evaluation/run_zeroshot_llm.py --data data/m1_subset/subset600_annotated.jsonl \
+      --model Qwen/Qwen2.5-72B-Instruct --task multitask \
+      --base-url https://api.siliconflow.cn/v1
 
 Use --dry-run to print the prompts of the first two instances without calling
 the API.

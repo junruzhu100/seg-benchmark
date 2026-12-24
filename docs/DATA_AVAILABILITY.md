@@ -24,7 +24,6 @@
 The released materials comprise the training code, hyperparameter
 configurations, annotation templates and guidelines, the full construction
 pipeline, the 600-instance evaluation subset with its labels and human-review
-artifacts, the zero-shot LLM results, and the pipeline-validation script with
-per-table statistics. The premise-construction and transformation stages can be
+artifacts, the zero-shot LLM results, and the pipeline-validation statistics. The premise-construction and transformation stages can be
 reproduced end-to-end from the public WorldTree knowledge base; instance labels
 require re-annotation following the released `annotation/guidelines.md`.
